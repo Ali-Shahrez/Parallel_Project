@@ -1,0 +1,22 @@
+# Runtime dependencies for the MOT distributed database project.
+#
+# mpi4py provides the Python bindings for MPI. It compiles against the
+# system MPI runtime (OpenMPI, MPICH, ...) at install time, so the MPI
+# headers must be installed first. The 3.1+ floor is for the buffered
+# Reduce/Gather variants we rely on.
+mpi4py>=3.1
+
+# numpy is used exclusively as the buffer protocol provider for
+# MPI.Reduce(op=MPI.SUM) on int64 histograms — much faster than the
+# pickle-based reduce. No other numpy usage.
+numpy>=1.24
+
+# matplotlib renders the analysis pass-rate charts. Used by both the
+# CLI (writes PNGs to ./screenshots/) and the GUI (embeds charts inline
+# via FigureCanvasTkAgg).
+matplotlib>=3.7
+
+# NOTE: Tkinter is not a pip-installable dependency. On Debian/Ubuntu
+# install via `apt-get install python3-tk`; on macOS via the official
+# Python.org installer; on Windows it ships with the standard installer.
+# The GUI is optional — the CLI runs without Tk.

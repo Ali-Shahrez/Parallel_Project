@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------------------
+# Data (not for submission — see project spec: database itself excluded)
+# ---------------------------------------------------------------------------
+data/
+cache/
+screenshots/
+
+# Per-worker pickled shards are reproducible artifacts of the cache
+# directory; cover any that may end up outside cache/ too.
+*.pkl.gz
+*.pkl
+
+# ---------------------------------------------------------------------------
+# Python build / runtime artifacts
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# Editor / OS noise
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------------------
+# Environment / secrets
+# ---------------------------------------------------------------------------
+.env
+.venv/
+venv/
+env/
+ENV/
+
+# ---------------------------------------------------------------------------
+# Local-only test/debug output
+# ---------------------------------------------------------------------------
+sample_chart.png
+/tmp_test_*.csv
